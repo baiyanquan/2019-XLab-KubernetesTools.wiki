@@ -1,8 +1,11 @@
 # HomePage
-
+- [Home](https://github.com/baiyanquan/2019-XLab-KubernetesTools/wiki)
 
 ## Learning Document
 
 ### Shidan Cheng
 
 - [Kubernetes Learning Report](https://github.com/baiyanquan/2019-XLab-KubernetesTools/wiki/Kubernetes-Learning-Report---csd)
+- [Docker Learning Report](https://github.com/baiyanquan/2019-XLab-KubernetesTools/wiki/Docker-Learning-Report---csd)
+- [Flask Learning Report](https://github.com/baiyanquan/2019-XLab-KubernetesTools/wiki/Flask-Learning-Report--csd)
+- [Chaosblade Learning Report](https://github.com/baiyanquan/2019-XLab-KubernetesTools/wiki/Chaosblade-Learning-Report---csd)
