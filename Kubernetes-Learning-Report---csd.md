@@ -1,6 +1,6 @@
 # 目录
-- [Learning Report - Ⅰ](#leraning-report---Ⅰ)
-- [Learning Report - Ⅱ](#leraning-report---Ⅱ)
+- [Learning Report - Ⅰ](#learning-report---Ⅰ)
+- [Learning Report - Ⅱ](#learning-report---Ⅱ)
 - [Learning Report - Ⅲ](#learning-report--Ⅲ)
 - [Learning Report - Ⅳ](#learning-report--Ⅳ)
 
