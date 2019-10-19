@@ -1,4 +1,5 @@
 ## 目录
+
 - [Chaosblade CPU](#chaosblade-cpu)
 - [Chaosblade Network](#chaosblade-network)
 
@@ -70,7 +71,12 @@
    | `--timeout`      | 设定实验运行的时间   | `--timeout 60`      |           |
    | `--help` / `-h`  | 查看帮助信息         |                     |           |
 
+3. Remark:
+
+   当指定了`--local-port` 或 `--remote-port` 时，`--exclude-port` 标志失效
+
 #### DNS 
+
 > 禁止域名IP实验
 
 1. Usage:
@@ -122,3 +128,7 @@
    | `--percent`      | 设定丢包率 [0,100] | `--percent 50`      | Required  |
    | `--timeout`      | 设定实验运行的时间 | `--timeout 60`      |           |
    | `--help` / `-h`  | 查看帮助信息       |                     |           |
+
+3. Remark:
+
+   当指定了`--local-port` 或 `--remote-port` 时，`--exclude-port` 标志失效；
