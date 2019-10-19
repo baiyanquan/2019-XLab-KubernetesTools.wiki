@@ -2,6 +2,11 @@
 
 - [Chaosblade CPU](#chaosblade-cpu)
 - [Chaosblade Network](#chaosblade-network)
+  - [Delay](#delay)
+  - [DNS](#dns)
+  - [Drop](#drop)
+  - [Loss](#loss)
+
 
 ## Chaosblade CPU
 
