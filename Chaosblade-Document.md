@@ -6,7 +6,7 @@
 
 ### chaosblade CPU
 
-> Shidan Cheng
+![](https://img.shields.io/badge/Author-Shidan%20Cheng-orange)
 
 ##### chaosblade.py 
 
@@ -63,7 +63,7 @@
 
 ### chaosblade Network
 
-> Shidan Cheng
+![](https://img.shields.io/badge/Author-Shidan%20Cheng-orange)
 
 ##### chaosblade.py
 
