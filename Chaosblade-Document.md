@@ -1,127 +1,124 @@
-## Relevant Files
+目录
+- [Chaosblade CPU](https://github.com/baiyanquan/2019-XLab-KubernetesTools/wiki/Chaosblade-Document/_edit#chaosblade-cpu)
+- [Chaosblade Network](https://github.com/baiyanquan/2019-XLab-KubernetesTools/wiki/Chaosblade-Document/_edit#chaosblade-network)
 
-1. `app/chaosblade/chaosblade.py`：提供攻击注入的接口；
-2. `services/fault_injector.py`：攻击注入的具体实现；
-3. `utlis/ansible_runner.py`：操控远程主机，运行命令；
-
-## chaosblade CPU
+## Chaosblade CPU
 
 ![](https://img.shields.io/badge/Author-Shidan%20Cheng-orange)
 
-##### chaosblade.py 
+### Usage
 
-`chaos_inject_cpu()`
+- Flage:
 
-1. 定义route，并设定方法为`POST`；
+  `blade create cpu [flags]`
 
-   `@chaosblade.route('/tool/api/v1.0/chaosblade/inject-cpu', methods=['POST'])`
+- Command:
 
-2. 设定CPU攻击注入所需的参数`dto`；
+  `blade create cpu [command]`
 
-   `dto = { 'host': request.json['host']}`
+### Commands
 
-3. 调用`fault_injector`中相应的方法；
+- `fullload`
 
-   `chaos_inject_cpu(dto)`
+  使CPU满载负荷
 
-##### fault_injector.py
+  eg：`blade create cpu fullload`
 
-`chaos_inject_cpu(dto)`
+### Flags
 
-1. 根据`dto['host']`的不同值，分为`random`和`particular`两种类型
+| Flag            | Description           | Example            | Necessity |
+| --------------- | --------------------- | ------------------ | --------- |
+| `--cpu-count`   | 指定CPU满载的内核个数 | `--cpu-count 2`    |           |
+| `--cpu-list`    | 指定编号的CPU内核满载 | `--cpu-list 0,2-4` |           |
+| `--timeout`     | 设定实验运行的时间    | `--timeout 60`     |           |
+| `--help` / `-h` | 查看帮助信息          |                    |           |
 
-   - random模式
-
-     条件：`dto['host'] == 'random'`
-
-     目标：`target_host = Hosts[random.randint(0, len(Hosts) - 1)] `
-
-   - particular模式
-
-     条件：`dto['host'] != 'random'`
-
-     目标：`target[host] = dto['host']`
-
-2. 设定CPU攻击注入命令
-
-   - Cmd为一字典容器，存储可能用到的所有chaosblade攻击注入命令
-
-     ```python
-     Cmd = { "cpu":"./blade create cpu fullload" }  # 模拟cpu满负载
-     target_inject = Cmd["cpu"] 
-     ```
-
-3. 使用ansible的ad_hoc模式在目标机`target_host`上注入攻击`target_inject`并取得执行结果`result`
-
-   - 攻击注入成功
-
-     对`result`的信息进行提取，并发送到指定地址`target_url`
-
-   - 攻击注入失败
-
-4. 返回执行结果`result`
-
-## chaosblade Network
+## Chaosblade Network
 
 ![](https://img.shields.io/badge/Author-Shidan%20Cheng-orange)
 
-##### chaosblade.py
+### Usage
 
-`chaos_inject_network()`
+- Flages:
 
-1. 定义route，并设定方法为`POST`；
+  `blade create network [flags]`
 
-   `@chaosblade.route('/tool/api/v1.0/chaosblade/inject-network', methods=['POST'])`
+- Command:
 
-2. 设定CPU攻击注入所需的参数`dto`；
+  `blade create network [command]`
 
-   ```python
-   dto = {
-       'host': request.json['host'],  # 目标主机
-       'time': request.json['time'],  # 延迟时间
-       'timeout': request.json['timeout']  # 超时标志-设定运行时间
-   }
-   ```
+### Commands
 
-3. 调用`fault_injector`中相应的方法；
+#### Delay
 
-   `chaos_inject_network(dto)`
+> 网络延迟实验
 
-##### fault_injector.py
+1. Usage:
 
-`chaos_inject_network(dto)`
+   `blase create network delay [flags]` 
 
-1. 根据`dto['host']`的不同值，分为`random`和`particular`两种类型
+2. Flags:
 
-   - random模式
+   | Flag             | Description          | Example             | Necessity |
+   | ---------------- | -------------------- | ------------------- | --------- |
+   | `--exclude-port` | 排除一个本地端口     | `--exclude-port 22` |           |
+   | `--interface`    | 指定网络接口         | `--interface eth0`  | Required  |
+   | `--local-port`   | 指定本地服务端口     | `--local-port 80`   |           |
+   | `--offset`       | 指定延迟补偿时间(ms) | `--offset 3000`     |           |
+   | `--remote-port`  | 指定远程服务端口     | `--remote-port 400` |           |
+   | `--time`         | 指定延迟时间(ms)     | `--time 3000`       | Required  |
+   | `--timeout`      | 设定实验运行的时间   | `--timeout 60`      |           |
+   | `--help` / `-h`  | 查看帮助信息         |                     |           |
 
-     条件：`dto['host'] == 'random'`
+#### DNS 
+> 禁止域名IP实验
 
-     目标：`target_host = Hosts[random.randint(0, len(Hosts) - 1)] `
+1. Usage:
 
-   - particular模式
+   `blade create network dns [flags]`
 
-     条件：`dto['host'] != 'random'`
+2. Flags:
 
-     目标：`target[host] = dto['host']`
+   | Flag            | Description        | Example                  | Necessity |
+   | --------------- | ------------------ | ------------------------ | --------- |
+   | `--domain`      | 设定域名           | `--domain www.baidu.com` | Required  |
+   | `--ip`          | 设定域名的IP       | `--ip 220.181.38.150`    | Required  |
+   | `--timeout`     | 设定实验运行的时间 | `--timeout 60`           |           |
+   | `--help` / `-h` | 查看帮助信息       |                          |           |
 
-2. 组合Network攻击注入命令及相关参数
+#### Drop 
 
-   ```python
-   Cmd = { "network": "./blade create network delay --interface enp3s0 " }
-   if dto['time'] != 'default':
-       time = dto['time']
-   if dto['timeout'] != 'default':
-       timeout = dto['timeout']
-   target_inject = Cmd['network'] + '--time ' + time + ' --timeout ' + timeout
-   ```
+> 禁止端口访问实验
 
-3. 使用ansible的ad_hoc模式在目标机`target_host`上注入攻击`target_inject`并取得执行结果`result`
+1. Usage:
 
-   - 攻击注入成功
+   `blade create network drop [flags]`
 
-     对`result`的信息进行提取，并发送到指定地址`target_url`
+2. Flags:
 
-   - 攻击注入失败
+   | Flag            | Description        | Example             | Necessity |
+   | --------------- | ------------------ | ------------------- | --------- |
+   | `--local-port`  | 指定本地服务端口   | `--local-port 80`   |           |
+   | `--remote-port` | 指定远程服务端口   | `--remote-port 400` | Required  |
+   | `--timeout`     | 设定实验运行的时间 | `--timeout 60`      |           |
+   | `--help` / `-h` | 查看帮助信息       |                     |           |
 
-4. 返回执行结果`result`
+#### Loss
+
+> 网络丢包实验
+
+1. Usage:
+
+   `blade create network loss [flags]`
+
+2. Flags:
+
+   | Flag             | Description        | Example             | Necessity |
+   | ---------------- | ------------------ | ------------------- | --------- |
+   | `--exclude-port` | 排除一个本地端口   | `--exclude-port 22` |           |
+   | `--interface`    | 指定网络接口       | `--interface eth0`  | Required  |
+   | `--local-port`   | 指定本地服务端口   | `--local-port 80`   |           |
+   | `--remote-port`  | 指定远程服务端口   | `--remote-port 400` |           |
+   | `--percent`      | 设定丢包率 [0,100] | `--percent 50`      | Required  |
+   | `--timeout`      | 设定实验运行的时间 | `--timeout 60`      |           |
+   | `--help` / `-h`  | 查看帮助信息       |                     |           |
