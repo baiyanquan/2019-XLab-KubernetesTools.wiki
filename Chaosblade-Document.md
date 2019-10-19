@@ -1,5 +1,3 @@
-# chaosblade文档说明
-
 ### 文件
 
 1. `app/chaosblade/chaosblade.py`：提供攻击注入的接口；
