@@ -1,6 +1,6 @@
 ## 目录
-- [Chaosblade CPU](https://github.com/baiyanquan/2019-XLab-KubernetesTools/wiki/Chaosblade-Document/_edit#chaosblade-cpu)
-- [Chaosblade Network](https://github.com/baiyanquan/2019-XLab-KubernetesTools/wiki/Chaosblade-Document/_edit#chaosblade-network)
+- [Chaosblade CPU](https://github.com/baiyanquan/2019-XLab-KubernetesTools/wiki/Chaosblade-Document/#chaosblade-cpu)
+- [Chaosblade Network](https://github.com/baiyanquan/2019-XLab-KubernetesTools/wiki/Chaosblade-Document/#chaosblade-network)
 
 ## Chaosblade CPU
 
