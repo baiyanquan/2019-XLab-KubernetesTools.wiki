@@ -1,10 +1,10 @@
 # 目录
-- [Learning Report - Ⅰ](#learning-report---Ⅰ)
-- [Learning Report - Ⅱ](#learning-report---Ⅱ)
-- [Learning Report - Ⅲ](#learning-report--Ⅲ)
-- [Learning Report - Ⅳ](#learning-report--Ⅳ)
+- [Learning Report - 1](#learning-report---1)
+- [Learning Report - 2](#learning-report---2)
+- [Learning Report - 3](#learning-report---3)
+- [Learning Report - 4](#learning-report---4)
 
-# Learning Report - Ⅰ
+# Learning Report - 1
 
 > 电子书：Kubernetes权威指南第2版
 > 学习视频地址：[尚硅谷Kubernetes](https://www.bilibili.com/video/av66617940/?p=5)
@@ -207,7 +207,7 @@
 
 ***
 
-# Learning Report - Ⅱ
+# Learning Report - 2
 
 > Centos7 单机K8s部署及基本指令的学习
 > 环境：Centos7
@@ -425,7 +425,7 @@
 
 ***
 
-# Learning Report - Ⅲ
+# Learning Report - 3
 
 > 参考资料：[简书](https://www.jianshu.com/p/6c3f48110240)、[博客园](https://www.cnblogs.com/wwchihiro/p/9261607.html)
 
@@ -504,7 +504,7 @@
 ***
 
 
-# Learning Report - Ⅳ
+# Learning Report - 4
 
 > K8s踩坑之旅
 
