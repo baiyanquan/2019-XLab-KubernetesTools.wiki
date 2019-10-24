@@ -19,3 +19,4 @@
 - [Kubernetes Learning Report](https://github.com/baiyanquan/2019-XLab-KubernetesTools/wiki/Kubernetes-Learning-Report---zaq)
 - [Docker Learning Report](https://github.com/baiyanquan/2019-XLab-KubernetesTools/wiki/Docker-Learning-Report---zaq)
 - [Ansible Learning Report](https://github.com/baiyanquan/2019-XLab-KubernetesTools/wiki/Ansible-Learning-Report---zaq)
+- [Chaosblade Learning Report](https://github.com/baiyanquan/2019-XLab-KubernetesTools/wiki/Chaosblade-Learning-Report---zaq)
