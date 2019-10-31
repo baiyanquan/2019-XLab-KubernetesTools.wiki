@@ -85,8 +85,13 @@
 > DNS域名篡改
 >
 > 说明：
-> 当我们去ping www.baidu.com时，第一步会去找/etc/hosts中是否有www.baidu.com对应的IP，若没有，则找DNS解析。
-> chaosblaede命令：`blade create net work dns --domain www.baidu.com --ip 220.181.38.150`
+>
+> 当`ping www.baidu.com`时
+>
+> 第一步会去找/etc/hosts中是否有www.baidu.com对应的IP，若没有，则找DNS解析。
+>
+> chaosblade命令：`blade create net work dns --domain www.baidu.com --ip 220.181.38.150`
+>
 > 相当于在/etc/hosts中加入了一行记录：`220.181.38.150 www.baidu.com`
 
 1. Usage:
