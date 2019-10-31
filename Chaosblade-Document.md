@@ -82,7 +82,12 @@
 
 #### DNS 
 
-> DNS查询延迟
+> DNS域名篡改
+>
+> 说明：
+> 当我们去ping www.baidu.com时，第一步会去找/etc/hosts中是否有www.baidu.com对应的IP，若没有，则找DNS解析。
+> chaosblaede命令：`blade create net work dns --domain www.baidu.com --ip 220.181.38.150`
+> 相当于在/etc/hosts中加入了一行记录：`220.181.38.150 www.baidu.com`
 
 1. Usage:
 
@@ -92,7 +97,7 @@
 
    | Flag            | Description        | Example                  | Necessity |
    | --------------- | ------------------ | ------------------------ | --------- |
-   | `--domain`      | 设定域名           | `--domain www.baidu.com` | Required  |
+   | `--domain`      | 域名           | `--domain www.baidu.com` | Required  |
    | `--ip`          | 设定域名的IP       | `--ip 220.181.38.150`    | Required  |
    | `--timeout`     | 设定实验运行的时间 | `--timeout 60`           |           |
    | `--help` / `-h` | 查看帮助信息       |                          |           |
