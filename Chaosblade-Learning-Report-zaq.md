@@ -120,3 +120,76 @@ df -h
 故障恢复：
 
 [[https://github.com/baiyanquan/2019-XLab-KubernetesTools/blob/1751257_zhuanqi/Chaosblade/assets/mem_load_recover.png]]
+
+## 3. ./blade --help详解
+### 3.1 disk
+```
+./blade create disk -h
+```
+
+```
+Usage:
+  blade create disk [flags]
+  blade create disk [command]
+
+Examples:
+disk fill --path /home --size 1000
+
+# You can execute "blade query disk mount-point" command to query the mount points
+
+Available Commands:
+  burn        Increase disk read and write io load
+  fill        Fill the specified directory path
+
+Flags:
+  -h, --help   help for disk
+
+Global Flags:
+  -d, --debug   Set client to DEBUG mode
+```
+#### 3.1.1 disk fill usage
+```
+# 为磁盘注入大容量的文件模拟磁盘不足的故障
+blade create disk fill
+--flags：
+--path string：指定注入的文件的位置，如果未指定，则位置在根目录创建
+--size string：指定注入的文件的大小，一般为了表现故障，注入较大的文件来体现效果，单位为MB
+--timeout string：指定本次注入故障实验的时间
+```
+
+#### 3.1.2 disk burn usage
+```
+# 增加磁盘IO读写操作负载
+blade create disk burn 
+--flags:
+--path string: 指定注入的位置，如果未指定，则位置在根目录创建
+--read: 通过增加读操作来占据IO，同时产生600M的读取空间，实验结束后删除
+--size string：磁盘块大小，单位是MB，默认值为10
+--timeout string:本次注入实验的有效时间，单位为秒
+--write：通过增加写操作来占据IO，它将通过size标志的值来创建文件，如果size为默认的10，那么就会创建一个10M*100=1000M的文件进行写入，实验结束之后删除
+```
+
+### 3.2 mem
+```
+./blade create mem -h
+```
+```
+Usage:
+  blade create mem [flags]
+  blade create mem [command]
+
+Examples:
+mem load
+
+Available Commands:
+  load        mem load
+```
+
+####3.2.1 men load usage
+```
+blade create mem load
+--flags:
+--timeout string：实验结束的时间，单位为s
+--mem-percent string：占据的内存的百分比（0-100
+```
+
