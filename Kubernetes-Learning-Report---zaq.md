@@ -1,31 +1,29 @@
-Kubernetes是什么？
+# Kubernetes基本概念
 
-Kubernetes是一个全新的基于容器技术的分布式架构领先方案。
+- Kubernetes是一个全新的基于容器技术的分布式架构领先方案。
 
-Kubernetes是一个开放的开发平台。
+- Kubernetes是一个开放的开发平台。
 
-Kubernetes是一个完备的分布式系统支撑平台。
+- Kubernetes是一个完备的分布式系统支撑平台。
 
 
 
-Service（服务）：分布式集群架构的核心
+# Service（服务）：分布式集群架构的核心
 
-Service对象拥有如下关键特征：
+## Service对象拥有如下关键特征：
 
 - 一个唯一指定的名字（比如mysql-server）
 - 一个虚拟IP（Cluster IP、Service IP 或VIP）和端口号
 - 能够提供某种远程服务的功能
 - 被映射到了提供这种服务能力的一组容器应用上
 
+## Kubernetes能够让我们通过Service（虚拟Cluster IP + Service Port）连接到指定的Service上。
 
-
-Kubernetes能够让我们通过Service（虚拟Cluster IP + Service Port）连接到指定的Service上。
-
-Service一旦创建就不会变化。
+## Service一旦创建就不会变化。
 
 
 
-Pod对象，把为Service提供服务的进程放入容器中进行隔离：将每个服务进程包装到相应的Pod中，使其成为Pod中运行的一个容器（Container）
+# Pod对象，把为Service提供服务的进程放入容器中进行隔离：将每个服务进程包装到相应的Pod中，使其成为Pod中运行的一个容器（Container）
 
 - Pod运行在节点中
 - 每个Pod里运行着一个特殊的Pause容器
@@ -34,14 +32,14 @@ Pod对象，把为Service提供服务的进程放入容器中进行隔离：将�
 
 
 
-Kubernetes将集群中的机器划分为：
+## Kubernetes将集群中的机器划分为：
 
 - 一个Master节点
 - 一群工作节点（Node）
 
 
 
-在一个RC（Replication Controller）定义文件中包括以下3个关键信息：
+## 在一个RC（Replication Controller）定义文件中包括以下3个关键信息：
 
 - 目标Pod的定义
 - 目标Pod需要运行的副本数量
@@ -49,7 +47,7 @@ Kubernetes将集群中的机器划分为：
 
 
 
-Master：集群控制点 
+# Master：集群控制点 
 
 - 每个Kubernetes集群里需要一个Master节点来负责整个集群的管理和控制 
   
@@ -66,7 +64,7 @@ Master：集群控制点
   - etcd Server进程 
     
 
-Node: 
+# Node: 
 
 - Node节点是Kubernetes集群中的工作负载节点 
   
@@ -86,7 +84,7 @@ Node:
   - kubeectl describe node kuberneetes-minion1 
     
 
-Pod: 
+# Pod: 
 
 - 每个Pod都分配了唯一的IP地址（PodIP） 
   
@@ -112,14 +110,14 @@ Pod:
 - Pod Volume 
   
 
-Event: 
+# Event: 
 
 - 是一个事件的记录，记录时间的最早产生时间，最后重现时间等（是排查故障的重要参考信息） 
   
 
 
 
-Kubernetes资源配额： 
+# Kubernetes资源配额： 
 
 - 以千分之一的CPU配额为最小单位 
   
@@ -130,9 +128,7 @@ Kubernetes资源配额：
   - Limits：资源最大允许使用的量，不能被突破，当容器试图使用超过这个量的资源，会被Kill重启 
     
 
-
-
-Label（标签）： 
+# Label（标签）： 
 
 - 一个value：一个key=value的键值对 
   
@@ -148,7 +144,7 @@ Label（标签）：
 
 
 
-RC（Replication Controller） 
+# RC（Replication Controller） 
 
 -  Pod期待的副本数（replicas） 
   
@@ -169,7 +165,7 @@ RC（Replication Controller）
 
 
 
-Deployment：
+# Deployment：
 
 - 目的：
 
@@ -186,7 +182,7 @@ Deployment：
 - - 回滚
   - 挂起或恢复
 
-Horizontal Pod Autoscaler(HPA)
+# Horizontal Pod Autoscaler(HPA)
 
 - 意为Pod的横向自动扩容
 
@@ -202,7 +198,7 @@ Horizontal Pod Autoscaler(HPA)
 
 
 
-Service(服务） 
+# Service(服务） 
 
 - Kubernetes里的每个Service就是微服务欧架构中的一个“微服务” 
 
@@ -253,7 +249,7 @@ Service(服务）
 
     - - 外部请求只需访问负载均衡器的IP地址，由其负责转发流量到后面某个Node的NodePort上
 
-Volume（存储卷）
+# Volume（存储卷）
 
 - Volume是Pod中能够被多个容器访问的共享目录
 
@@ -286,7 +282,7 @@ Volume（存储卷）
 
 
 
-Namespace（命名空间）
+# Namespace（命名空间）
 
 - 用于实现多租户的资源隔离
 - Namespace通过将集群内部的资源对象“分配”到不同的Namespac中，形成逻辑上分组的不同项目，小组或用户组
@@ -294,6 +290,6 @@ Namespace（命名空间）
 
 
 
-Annotation（注解）
+# Annotation（注解）
 
 - 用户任意定义的“附加”信息
