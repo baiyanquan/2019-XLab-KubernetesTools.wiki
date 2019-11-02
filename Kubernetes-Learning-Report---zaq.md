@@ -17,9 +17,8 @@
 - 能够提供某种远程服务的功能
 - 被映射到了提供这种服务能力的一组容器应用上
 
-## Kubernetes能够让我们通过Service（虚拟Cluster IP + Service Port）连接到指定的Service上。
-
-## Service一旦创建就不会变化。
+- - Kubernetes能够让我们通过Service（虚拟Cluster IP + Service Port）连接到指定的Service上。
+- - Service一旦创建就不会变化。
 
 
 
