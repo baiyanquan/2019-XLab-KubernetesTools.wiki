@@ -6,6 +6,10 @@
   - [DNS](#dns)
   - [Drop](#drop)
   - [Loss](#loss)
+- [Chaosblade Disk](#chaosblade-disk)
+  - [Fill](#fill)
+  - [Burn](#burn)
+- [Chaosblade Mem](#chaosblade-mem)
 
 
 ## Chaosblade CPU
@@ -147,3 +151,87 @@
 3. Remark:
 
    当指定了`--local-port` 或 `--remote-port` 时，`--exclude-port` 标志失效；
+
+
+
+
+## Chaosblade Disk
+
+![](https://img.shields.io/badge/Author-Anqi%20Zhu-orange)
+
+### Usage
+
+- Flags:
+
+  `blade create disk [flags]`
+
+- Command:
+
+  `blade create disk [command]`
+
+### Commands
+
+#### Fill
+
+> 为磁盘注入大容量的文件模拟磁盘不足的故障
+
+1. Usage:
+
+   `blade create disk fill [flags]`
+
+2. Flags:
+
+   | Flag        | Description                          | Example        | Necessity |
+   | ----------- | ------------------------------------ | -------------- | --------- |
+   | `--path`    | 指定注入的文件的位置，默认为根目录   | `--path /home` |           |
+   | `--size`    | 指定注入的文件的大小(MB)，默认为10MB | `--size 1000`  |           |
+   | `--timeout` | 设定实验运行的时间                   | `--timeout 60` |           |
+
+#### Burn
+
+> 增加磁盘IO读写操作负载
+
+1. Usage:
+
+   `blade create disk burn [flags]`
+
+2. Flags:
+
+   | Flag        | Description                          | Example        | Necessity |
+   | ----------- | ------------------------------------ | -------------- | --------- |
+   | `--path`    | 指定注入的文件的位置，默认为根目录   | `--path /home` |           |
+   | `--read`    | 通过增加读操作来占据IO               |                |           |
+   | `--write`   | 通过增加写操作来占据IO               |                |           |
+   | `--size`    | 指定注入的文件的大小(MB)，默认为10MB | `--size 1000`  |           |
+   | `--timeout` | 设定实验运行的时间                   | `--timeout 60` |           |
+
+## Chaosblade Mem
+
+![](https://img.shields.io/badge/Author-Anqi%20Zhu-orange)
+
+
+### Usage
+
+- Flags:
+
+  `blade create mem [flags]`
+
+- Command:
+
+  `blade create mem [command]`
+
+### Commands
+
+- `load`
+
+  模拟内存不足
+
+  eg：`blade create mem load`
+
+### Flags
+
+| Flag          | Description           | Example            | Necessity |
+| ------------- | --------------------- | ------------------ | --------- |
+| `--mem-percent` | 占据的内存的百分比[0,100] | `--mem-percent 80` |           |
+| `--timeout`   | 设定实验运行的时间    | `--timeout 60`     |           |
+
