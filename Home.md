@@ -20,4 +20,4 @@
 - [Ansible Learning Report](https://github.com/baiyanquan/2019-XLab-KubernetesTools/wiki/Ansible-Learning-Report---zaq)
 - [Chaosblade Learning Report](https://github.com/baiyanquan/2019-XLab-KubernetesTools/wiki/Chaosblade-Learning-Report-zaq)
 - [RabbitMQ Learning Report](https://github.com/baiyanquan/2019-XLab-KubernetesTools/wiki/RabbitMQ-Learning-Report-zaq)
-- [InfluxDB Learning Report](https://github.com/baiyanquan/2019-XLab-KubernetesTools/wiki/InfluxDB-Learning-Report-zaq)
+- [InfluxDB Learning Report](https://github.com/baiyanquan/2019-XLab-KubernetesTools/wiki/InfluxDB-Learning-Report)
