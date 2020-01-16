@@ -2,17 +2,17 @@
 
 | Architecture                                                 | Normal Log Flow                                              |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| ![Architecture diagram](img_assets/Log analysis notes.assets/Architecture.png) | <img src="img_assets/Log analysis notes.assets/image-20191205175210357.png" alt="image-20191205175210357" style="zoom:50%;" /> |
+| ![Architecture diagram](http://q47bpz149.bkt.clouddn.com/Architecture.png) | <img src="http://q47bpz149.bkt.clouddn.com/image-20191205175210357.png" alt="http://q47bpz149.bkt.clouddn.com/image-20191205175210357" style="zoom:50%;" /> |
 
 
 
 | 故障                | Log Flow                                                     |
 | ------------------- | ------------------------------------------------------------ |
-| Cart服务被关闭      | <img src="img_assets/Log analysis notes.assets/image-20191205175241054.png" alt="image-20191205175241054" style="zoom:10%;" /> |
-| Catelogue服务被关闭 | <img src="img_assets/Log analysis notes.assets/image-20191205175303380.png" alt="image-20191205175303380" style="zoom:10%;" /> |
-| User服务被关闭      | <img src="img_assets/Log analysis notes.assets/image-20191205175409326.png" alt="image-20191205175409326" style="zoom:10%;" /> |
-| Payment服务被关闭   | <img src="img_assets/Log analysis notes.assets/image-20191205175508411.png" alt="image-20191205175508411" style="zoom:10%;" /> |
-| Order服务被关闭     | <img src="img_assets/Log analysis notes.assets/image-20191205175655509.png" alt="image-20191205175655509" style="zoom:10%;" /> |
+| Cart服务被关闭      | <img src="http://q47bpz149.bkt.clouddn.com/image-20191205175241054.png" alt="http://q47bpz149.bkt.clouddn.com/image-20191205175241054" style="zoom:10%;" /> |
+| Catelogue服务被关闭 | <img src="http://q47bpz149.bkt.clouddn.com/image-20191205175303380.png" alt="http://q47bpz149.bkt.clouddn.com/image-20191205175303380" style="zoom:10%;" /> |
+| User服务被关闭      | <img src="http://q47bpz149.bkt.clouddn.com/image-20191205175409326.png" alt="http://q47bpz149.bkt.clouddn.com/image-20191205175409326" style="zoom:10%;" /> |
+| Payment服务被关闭   | <img src="http://q47bpz149.bkt.clouddn.com/image-20191205175508411.png" alt="http://q47bpz149.bkt.clouddn.com/image-20191205175508411" style="zoom:10%;" /> |
+| Order服务被关闭     | <img src="http://q47bpz149.bkt.clouddn.com/image-20191205175655509.png" alt="http://q47bpz149.bkt.clouddn.com/image-20191205175655509" style="zoom:10%;" /> |
 
 ---
 
@@ -28,7 +28,7 @@
 
 - 关闭Cart之后，font-end将无法得到cart的信息，具体日志如下：
 
-<img src="img_assets/Log analysis notes.assets/Log Analysis/cart_delete_font-endI.png" alt="cart-delete" style="zoom: 67%;" />
+<img src="http://q47bpz149.bkt.clouddn.com/cart_delete_font-endI.png" alt="cart-delete" style="zoom: 67%;" />
 
 ---
 
@@ -38,11 +38,11 @@
 
 - 关闭Cart-db，Cart将无法获取cart信息，也无法存储新的信息，其具体日志如下：
 
-![cart-db](img_assets/Log analysis notes.assets/Log Analysis/chart-deleted_font_end.png)
+![cart-db](http://q47bpz149.bkt.clouddn.com/chart-deleted_font_end.png)
 
 - 上图为删除cart-db之后，系统font-end的日志状态。可以看到，即使可以连到cart接口，也不存在任何的返回数据。
 
-<img src="img_assets/Log analysis notes.assets/Log Analysis/chart-db-delete_mongodb_not_found.png" alt="cart-db" style="zoom:50%;" />
+<img src="http://q47bpz149.bkt.clouddn.com/chart-db-delete_mongodb_not_found.png" alt="cart-db" style="zoom:50%;" />
 
 上图更清晰的看到，cart在连接它的数据库时，发错的连接数据库报错信息。
 
@@ -54,7 +54,7 @@
 
 - Catalogue服务主要较为独立，主要的功能就是获取目录信息，所以它的故障的主要来源在于Catalogue数据库。当删除Catalogue-db后，日志的状态如下：
 
-![catalogue-db](img_assets/Log analysis notes.assets/Log Analysis/category-db-deleteIII.png)
+![catalogue-db](http://q47bpz149.bkt.clouddn.com/category-db-deleteIII.png)
 
 上述的日志，展现出catalogue-db被删除后，catalogue的get方法无法获取到任何数据信息。
 
@@ -66,7 +66,7 @@
 
 - 如果font-end被关闭，那么就失去了order和cart的post方法，这两个服务将没有任何反应，相应的，payment也就不会有任何动作，整个系统处于无响应状态。
 
-<img src="img_assets/Log analysis notes.assets/Log Analysis/font-end-delete_cart.png" alt="font-end" style="zoom:50%;" />
+<img src="http://q47bpz149.bkt.clouddn.com/font-end-delete_cart.png" alt="font-end" style="zoom:50%;" />
 
 这是font-end被关闭后，cart服务的日志报错，在报错中可以看到，cart出现网络层错误，无法获取正常的命令。
 
@@ -80,21 +80,21 @@
 
 #### 1.5.1 对应font-end的日志报错
 
-<img src="img_assets/Log analysis notes.assets/Log Analysis/order_delete_font-end.png" alt="font-end" style="zoom:50%;" />
+<img src="http://q47bpz149.bkt.clouddn.com/order_delete_font-end.png" alt="font-end" style="zoom:50%;" />
 
 上图可见，font-end中无法order服务发送请求 ，同时，其余的服务，如cart，address也一同没有任何回应。
 
-<img src="img_assets/Log analysis notes.assets/Log Analysis/order-delete-font-endII.png" alt="font-end" style="zoom:50%;" />
+<img src="http://q47bpz149.bkt.clouddn.com/order-delete-font-endII.png" alt="font-end" style="zoom:50%;" />
 
 对于orders，也会产生500错误。
 
 #### 1.5.2 对应shipping的日志报错
 
-![shippinig](img_assets/Log analysis notes.assets/Log Analysis/order_delete_shipping.png)
+![shippinig](http://q47bpz149.bkt.clouddn.com/order_delete_shipping.png)
 
 order服务被关闭后，shipping的日志报java.Exception错误，产生程序错误。
 
-<img src="img_assets/Log analysis notes.assets/Log Analysis/order_delete_shippingII.png" alt="shipping" style="zoom:50%;" />
+<img src="http://q47bpz149.bkt.clouddn.com/order_delete_shippingII.png" alt="shipping" style="zoom:50%;" />
 
 同时产生的报错，表示shipping服务的连接断开，通道发生错误。
 
@@ -102,7 +102,7 @@ order服务被关闭后，shipping的日志报java.Exception错误，产生程�
 
 RabbitMQ的服务依赖于shipping的服务，所以，当shipping服务连接错误后，Rabbitmq也会产生连接错误。具体情况如下：
 
-<img src="img_assets/Log analysis notes.assets/Log Analysis/order_delete_rabbitmq.png" alt="rabbitmq" style="zoom:50%;" />
+<img src="http://q47bpz149.bkt.clouddn.com/order_delete_rabbitmq.png" alt="rabbitmq" style="zoom:50%;" />
 
 ---
 
@@ -130,13 +130,13 @@ queue-master服务同上
 
 #### 1.8.1 对应order日志报错
 
-![user](img_assets/Log analysis notes.assets/Log Analysis/user_delete_order.png)
+![user](http://q47bpz149.bkt.clouddn.com/user_delete_order.png)
 
 上面的日志说明order所需要的某一个service失效无法获取，即被关闭的user服务。
 
 #### 1.8.2 对应payment日志报错
 
-![payment](img_assets/Log analysis notes.assets/Log Analysis/user_delete_payment.png)
+![payment](http://q47bpz149.bkt.clouddn.com/user_delete_payment.png)
 
 payment服务的日志是每次付款行为都有一次记录，当user的服务短暂失效时，payment返回结果“false”表示本次付款操作失败。
 
@@ -150,37 +150,37 @@ payment服务的日志是每次付款行为都有一次记录，当user的服务
 
 #### 2.1 font-end日志错误
 
-![font-end](img_assets/Log analysis notes.assets/Log Analysis/cpu_font-end.png)
+![font-end](http://q47bpz149.bkt.clouddn.com/cpu_font-end.png)
 
 - 可以看到，日志输出明确表示，由于超时无法创建订单，并且没有任何信息返回
 
 #### 2.2 order日志错误
 
-<img src="img_assets/Log analysis notes.assets/Log Analysis/cpu_order.png" alt="order" style="zoom:50%;" />
+<img src="http://q47bpz149.bkt.clouddn.com/cpu_order.png" alt="order" style="zoom:50%;" />
 
 - 在cpu负载的情况下，无法形成order订单，所以最终在日志中输出了创建订单超时失败的错误。
 
 #### 2.3 payment日志错误
 
-<img src="img_assets/Log analysis notes.assets/Log Analysis/cpu_payment.png" alt="payment" style="zoom:50%;" />
+<img src="http://q47bpz149.bkt.clouddn.com/cpu_payment.png" alt="payment" style="zoom:50%;" />
 
 - 在付款服务的日志中，由于order服务，payment服务等的失效，所以在使用cpu负载的节点的时候，付款也失败，返回false。
 
 #### 2.4 shipping日志错误
 
-![shipping](img_assets/Log analysis notes.assets/Log Analysis/cpu_shipping.png)
+![shipping](http://q47bpz149.bkt.clouddn.com/cpu_shipping.png)
 
 - 由于order服务错误，依赖于order服务的shipping服务产生错误
 
 #### 2.5 user日志错误
 
-<img src="img_assets/Log analysis notes.assets/Log Analysis/cpu_user.png" alt="user" style="zoom:50%;" />
+<img src="http://q47bpz149.bkt.clouddn.com/cpu_user.png" alt="user" style="zoom:50%;" />
 
 - 由于cpu的负载，user服务无法正常产生，获取ID，所以产生上述错误
 
 #### 2.6 session日志错误
 
-<img src="img_assets/Log analysis notes.assets/Log Analysis/cpu-session.png" alt="session" style="zoom:50%;" />
+<img src="http://q47bpz149.bkt.clouddn.com/cpu-session.png" alt="session" style="zoom:50%;" />
 
 - 在user服务出错后，session服务日志显示没有任何信息产生。
 
@@ -194,13 +194,13 @@ payment服务的日志是每次付款行为都有一次记录，当user的服务
 
 #### 3.1 order日志错误
 
-![I/O](img_assets/Log analysis notes.assets/Log Analysis/disk-order.png)
+![I/O](http://q47bpz149.bkt.clouddn.com/disk-order.png)
 
 - 由于节点主机磁盘正处在高负载状态，order服务无法获取对磁盘的操作权利，所以产生了超时错误，产生订单失败。
 
 #### 3.2 payment
 
-![payment](img_assets/Log analysis notes.assets/Log Analysis/disk-payment.png)
+![payment](http://q47bpz149.bkt.clouddn.com/disk-payment.png)
 
 - 原因同上，由于磁盘不足，付款行为无法成功，最终返回false。
 
@@ -212,11 +212,11 @@ payment服务的日志是每次付款行为都有一次记录，当user的服务
 
 在对集群内一个节点注入一个高内存后，会使得系统内的一些服务产生内存不足的错误，具体的日志信息如下：
 
-<img src="img_assets/Log analysis notes.assets/Log Analysis/mem-order.png" alt="order" style="zoom:50%;" />
+<img src="http://q47bpz149.bkt.clouddn.com/mem-order.png" alt="order" style="zoom:50%;" />
 
 - 上图中java堆溢出，程序异常。
 
-![mem](img_assets/Log analysis notes.assets/Log Analysis/men-order.png)
+![mem](http://q47bpz149.bkt.clouddn.com/men-order.png)
 
 - 上同，程序抛出堆不足异常。
 
@@ -230,25 +230,25 @@ payment服务的日志是每次付款行为都有一次记录，当user的服务
 
 #### 5.1 font-end日志错误
 
-<img src="img_assets/Log analysis notes.assets/Log Analysis/network-font-end.png" alt="font-end" style="zoom:50%;" />
+<img src="http://q47bpz149.bkt.clouddn.com/network-font-end.png" alt="font-end" style="zoom:50%;" />
 
 - 在停止了网络服务后，font-end无法再连接到order服务，于是几次请求尝试返回都为 500，并且无法获取任何返回信息。
 
 #### 5.2 order日志错误
 
-<img src="img_assets/Log analysis notes.assets/Log Analysis/network-order.png" alt="order" style="zoom:50%;" />
+<img src="http://q47bpz149.bkt.clouddn.com/network-order.png" alt="order" style="zoom:50%;" />
 
 - 失去网络服务后，order服务由于长期 得不到任何额响应报超时错误。
 
 #### 5.3 payment日志错误
 
-<img src="img_assets/Log analysis notes.assets/Log Analysis/network-payment.png" alt="payment" style="zoom:50%;" />
+<img src="http://q47bpz149.bkt.clouddn.com/network-payment.png" alt="payment" style="zoom:50%;" />
 
 - 和前面的多次不同的故障注入不同的是，在某一个节点的网络服务后，payment返回false的频率明显增大，因为只要服务使用了该节点的主机运行，则必然会失败。
 
 #### 5.4 user日志错误
 
-![user](img_assets/Log analysis notes.assets/Log Analysis/network-user.png)
+![user](http://q47bpz149.bkt.clouddn.com/network-user.png)
 
 - 在网络被切断的状态下，user服务同样无法成功运行，从而无法为系统提供一个id供给后续操作的使用。
 
